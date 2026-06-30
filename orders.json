@@ -1,0 +1,40 @@
+[
+  {
+    "id": "8c4c1c5db6ccf37f",
+    "createdAt": "2026-06-23T18:08:49.862Z",
+    "status": "pending",
+    "name": "Md Nazrul Islam",
+    "email": "nazruljebon98@gmail.com",
+    "phone": "01799901900",
+    "address": "Dhuliani Muktarpur Chougachha Jashore",
+    "items": [
+      {
+        "name": "Revived Classic",
+        "price": 11.5
+      }
+    ],
+    "deliveryFee": 1.96,
+    "total": 13.46
+  },
+  {
+    "id": "a5b40ec79e15be7b",
+    "createdAt": "2026-06-30T10:05:47.850Z",
+    "status": "pending",
+    "name": "fatimah dafterdar",
+    "email": "fatimahdafterdar90@icloud.com",
+    "phone": "053385736",
+    "address": "area 128, surrey basin",
+    "items": [
+      {
+        "name": "Diego dalla Palma MyToyBoy Mascara",
+        "price": 11.5
+      },
+      {
+        "name": "Diego dalla Palma MyToyBoy Mascara",
+        "price": 11.5
+      }
+    ],
+    "deliveryFee": 1.96,
+    "total": 24.96
+  }
+]

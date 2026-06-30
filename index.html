@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F & B Revival</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --burgundy: #4b0e1f;
+      --burgundy-deep: #3a0b18;
+      --cream: #f5e9e2;
+      --rose: #d4b8a8;
+      --rose-light: #e8d4c8;
+      --card-bg: rgba(255, 255, 255, 0.07);
+      --card-border: rgba(245, 233, 226, 0.14);
+      --input-bg: rgba(255, 255, 255, 0.06);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --transition: 0.25s ease;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(180deg, var(--burgundy) 0%, var(--burgundy-deep) 100%);
+      color: var(--cream);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--card-border);
+      position: sticky;
+      top: 0;
+      background: rgba(75, 14, 31, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      color: var(--cream);
+      line-height: 1;
+    }
+
+    nav a {
+      margin-left: 22px;
+      text-decoration: none;
+      color: var(--cream);
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 1px;
+      background: var(--rose);
+      transition: width var(--transition);
+    }
+
+    nav a:hover { color: var(--rose); }
+    nav a:hover::after { width: 100%; }
+
+    .hero {
+      padding: 90px 8% 70px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3rem, 8vw, 4.2rem);
+      margin: 0 0 12px;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--rose);
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    section {
+      padding: 70px 8%;
+    }
+
+    .section-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.2rem, 5vw, 3rem);
+      text-align: center;
+      margin: 0 0 8px;
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      margin: 0 auto 42px;
+      color: var(--rose);
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      max-width: 420px;
+    }
+
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 20px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      width: 318px;
+      max-width: 100%;
+      background: rgba(88, 20, 38, 0.72);
+      border-radius: 22px;
+      border: 1px solid rgba(245, 233, 226, 0.12);
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      text-align: left;
+    }
+
+    .product-card__image-box {
+      margin: 18px 18px 0;
+      height: 198px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-card__image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      padding: 10px;
+    }
+
+    .product-card__body {
+      padding: 16px 22px 22px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card__body--request {
+      padding: 22px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      line-height: 1;
+    }
+
+    .badge--stock {
+      align-self: flex-start;
+      background: #d9c5b2;
+      color: #4b0e1f;
+      padding: 6px 13px;
+      margin-bottom: 12px;
+    }
+
+    .badge--bespoke {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(245, 233, 226, 0.35);
+      padding: 6px 14px;
+      margin-bottom: 14px;
+    }
+
+    .request-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .request-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 233, 226, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(245, 233, 226, 0.72);
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .product-card__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: #fff;
+      line-height: 1.32;
+    }
+
+    .product-card__desc {
+      font-size: 0.8rem;
+      line-height: 1.48;
+      margin: 0 0 10px;
+      color: rgba(245, 233, 226, 0.72);
+      font-weight: 400;
+    }
+
+    .product-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(245, 233, 226, 0.1);
+      margin-top: auto;
+    }
+
+    .product-card__price {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .btn--card {
+      padding: 9px 18px;
+      font-size: 0.76rem;
+      background: #d9c5b2;
+      color: #4b0e1f;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .btn--card:hover {
+      background: var(--cream);
+      transform: translateY(-1px);
+    }
+
+    .btn--card:active {
+      transform: translateY(0);
+    }
+
+    .btn {
+      padding: 12px 24px;
+      background: var(--rose);
+      color: var(--burgundy);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+      transition: background var(--transition), color var(--transition), transform var(--transition), border-color var(--transition);
+    }
+
+    .btn:hover {
+      background: var(--cream);
+      transform: translateY(-1px);
+    }
+
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .panel {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+    }
+
+    .order-summary {
+      margin: 0 auto 28px;
+    }
+
+    .panel h3,
+    .order-summary h3 {
+      margin: 0 0 18px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: var(--cream);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(245, 233, 226, 0.08);
+      font-size: 0.92rem;
+    }
+
+    .cart-item:last-child { border-bottom: none; }
+
+    .summary-block {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .summary-block .cart-item {
+      padding: 6px 0;
+      color: rgba(245, 233, 226, 0.9);
+    }
+
+    .cart-total {
+      margin: 16px 0 20px;
+      font-size: 1.15rem;
+      color: var(--cream);
+    }
+
+    .cart-total span,
+    .checkout-total span {
+      color: var(--rose);
+      font-weight: 700;
+    }
+
+    .checkout-total {
+      margin: 14px 0 0;
+      font-size: 1.1rem;
+    }
+
+    .checkout-line {
+      margin: 0 0 6px;
+      font-size: 0.92rem;
+      color: rgba(245, 233, 226, 0.88);
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: var(--rose);
+      cursor: pointer;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.82rem;
+      padding: 0;
+      transition: color var(--transition);
+      flex-shrink: 0;
+    }
+
+    .remove-btn:hover { color: var(--cream); }
+
+    .cart-actions {
+      text-align: center;
+    }
+
+    .btn-link {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .cart-actions .btn,
+    .cart-actions .btn-link { min-width: 200px; }
+
+    .hero-confirm {
+      padding: 100px 8%;
+      text-align: center;
+      display: none;
+    }
+
+    .hero-confirm.show { display: block; }
+
+    .hero-confirm h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 7vw, 4rem);
+      margin-bottom: 12px;
+      color: var(--rose-light);
+    }
+
+    .form-card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 0.82rem;
+      color: var(--rose);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--card-border);
+      background: var(--input-bg);
+      color: var(--cream);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(245, 233, 226, 0.45);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: rgba(212, 184, 168, 0.55);
+      background: rgba(255, 255, 255, 0.09);
+      box-shadow: 0 0 0 3px rgba(212, 184, 168, 0.12);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-card .btn {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .empty-note {
+      margin: 0;
+      color: rgba(245, 233, 226, 0.6);
+      font-size: 0.92rem;
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 8%;
+      color: var(--rose);
+      margin-top: 20px;
+      border-top: 1px solid var(--card-border);
+      font-size: 0.88rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px 6%;
+      }
+
+      nav a {
+        margin: 0 10px;
+        font-size: 0.88rem;
+      }
+
+      section { padding: 56px 6%; }
+
+      .panel,
+      .form-card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">F & B Revival</div>
+    <nav>
+      <a href="#products">Products</a>
+      <a href="#cart">Cart</a>
+      <a href="#checkout">Checkout</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>F & B Revival</h1>
+    <p>Elegant. Rare. Reborn.</p>
+  </section>
+
+  <section id="products" class="products">
+    <h2 class="section-title">Our Products</h2>
+    <p class="section-subtitle">Exclusive. Revived.</p>
+    <div class="product-grid">
+      <article class="product-card product-card--featured">
+        <div class="product-card__image-box">
+          <img src="/images/products.png" alt="Diego dalla Palma MyToyBoy Mascara">
+        </div>
+        <div class="product-card__body">
+          <span class="badge badge--stock">In Stock</span>
+          <h3 class="product-card__title">Diego dalla Palma MyToyBoy Mascara</h3>
+          <p class="product-card__desc">Volume mascara — 10ml. Bold lashes with elegant Italian beauty.</p>
+          <div class="product-card__footer">
+            <span class="product-card__price">11.500 KWD</span>
+            <button class="btn btn--card" onclick="addToCart('Diego dalla Palma MyToyBoy Mascara', 11.5)">Add to Cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card product-card--request">
+        <div class="product-card__body product-card__body--request">
+          <div class="request-header">
+            <span class="badge badge--bespoke">Bespoke</span>
+            <div class="request-icon" aria-hidden="true">★</div>
+          </div>
+          <h3 class="product-card__title">Custom Request</h3>
+          <p class="product-card__desc">Rare items sourced in small batches.</p>
+          <div class="product-card__footer">
+            <span class="product-card__price">Varies</span>
+            <button class="btn btn--card" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Request Item</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="cart" class="cart">
+    <h2 class="section-title">Your Cart</h2>
+    <p class="section-subtitle">Review your selected items</p>
+    <div class="panel cart-box">
+      <div id="cart-items"></div>
+      <div id="cart-summary" class="summary-block hidden">
+        <div class="cart-item"><span>Subtotal</span><span><span id="subtotal">0.00</span> KWD</span></div>
+        <div class="cart-item"><span>Delivery</span><span>1.96 KWD</span></div>
+      </div>
+      <p class="cart-total">Total: <span id="total">0.00</span> KWD</p>
+      <div class="cart-actions">
+        <a href="#checkout" class="btn btn-link">Proceed to Checkout</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="checkout" class="checkout">
+    <h2 class="section-title">Checkout</h2>
+    <p class="section-subtitle">Enter your details to pay securely via MyFatoorah</p>
+
+    <div class="panel order-summary">
+      <h3>Your Order</h3>
+      <div id="order-items"><p class="empty-note">No items in cart.</p></div>
+      <div id="checkout-summary" class="summary-block hidden">
+        <p class="checkout-line">Subtotal: <span id="checkout-subtotal">0.00</span> KWD</p>
+        <p class="checkout-line">Delivery: 1.96 KWD</p>
+      </div>
+      <p class="checkout-total"><strong>Total: <span id="checkout-total">0.00</span> KWD</strong></p>
+    </div>
+
+    <form id="paymentForm" class="form-card">
+      <div class="form-group">
+        <label for="checkout-name">Full Name</label>
+        <input id="checkout-name" type="text" name="name" placeholder="Enter your full name" required>
+      </div>
+      <div class="form-group">
+        <label for="checkout-email">Email</label>
+        <input id="checkout-email" type="email" name="email" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="checkout-phone">Phone</label>
+        <input id="checkout-phone" type="tel" name="phone" placeholder="+965 1234 5678" required>
+      </div>
+      <div class="form-group">
+        <label for="checkout-address">Delivery Address</label>
+        <textarea id="checkout-address" name="address" rows="4" placeholder="Area, Block, Street, Building, Floor" required></textarea>
+      </div>
+      <button class="btn" type="submit">Pay Securely</button>
+    </form>
+  </section>
+
+  <section id="confirmation" class="hero-confirm">
+    <h1>Payment Confirmed</h1>
+    <p>Thank you for your purchase from F & B Revival.</p>
+    <p>Your order is being processed with elegance.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-subtitle">Place an order or request a product</p>
+    <form class="form-card" onsubmit="submitContact(event)">
+      <div class="form-group">
+        <label for="contact-name">Your Name</label>
+        <input id="contact-name" type="text" name="name" placeholder="Enter your name" required>
+      </div>
+      <div class="form-group">
+        <label for="contact-email">Your Email</label>
+        <input id="contact-email" type="email" name="email" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="contact-message">Your Message</label>
+        <textarea id="contact-message" rows="5" name="message" placeholder="Tell us what you are looking for..." required></textarea>
+      </div>
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>&copy; <span id="year"></span> F & B Revival — All Rights Reserved</footer>
+
+  <script>
+    const DELIVERY_FEE = 1.96;
+    let cart = [];
+
+    function getSubtotal() {
+      return cart.reduce(function (sum, item) {
+        return sum + item.price;
+      }, 0);
+    }
+
+    function getGrandTotal() {
+      const subtotal = getSubtotal();
+      return subtotal > 0 ? subtotal + DELIVERY_FEE : 0;
+    }
+
+    function showConfirmation() {
+      document.getElementById("confirmation").classList.add("show");
+      document.getElementById("confirmation").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function addToCart(name, price) {
+      cart.push({ name: name, price: price });
+      updateCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById("cart-items");
+      const orderItems = document.getElementById("order-items");
+      const cartSummary = document.getElementById("cart-summary");
+      const checkoutSummary = document.getElementById("checkout-summary");
+      const subtotal = getSubtotal();
+      const grandTotal = getGrandTotal();
+
+      cartItems.innerHTML = "";
+      orderItems.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="empty-note">Your cart is empty. Add a product to continue.</p>';
+        orderItems.innerHTML = '<p class="empty-note">No items in cart.</p>';
+        cartSummary.classList.add("hidden");
+        checkoutSummary.classList.add("hidden");
+      } else {
+        cart.forEach(function (item, index) {
+          const label = item.price.toFixed(2) + " KWD";
+          cartItems.innerHTML +=
+            '<div class="cart-item"><span>' + item.name + " — " + label + '</span>' +
+            '<button class="remove-btn" onclick="removeItem(' + index + ')">Remove</button></div>';
+          orderItems.innerHTML += '<div class="cart-item"><span>' + item.name + '</span><span>' + label + '</span></div>';
+        });
+        cartSummary.classList.remove("hidden");
+        checkoutSummary.classList.remove("hidden");
+      }
+
+      document.getElementById("subtotal").textContent = subtotal.toFixed(2);
+      document.getElementById("checkout-subtotal").textContent = subtotal.toFixed(2);
+      document.getElementById("total").textContent = grandTotal.toFixed(2);
+      document.getElementById("checkout-total").textContent = grandTotal.toFixed(2);
+    }
+
+    function submitContact(event) {
+      event.preventDefault();
+      alert("Thank you! We will reply soon.");
+      event.target.reset();
+    }
+
+    async function handlePaymentReturn() {
+      const params = new URLSearchParams(window.location.search);
+      const paymentId = params.get("paymentId");
+      const orderId = params.get("orderId");
+
+      if (params.get("payment") === "failed") {
+        alert("Payment was not completed. Please try again.");
+        document.getElementById("checkout").scrollIntoView({ behavior: "smooth" });
+        window.history.replaceState({}, "", window.location.pathname);
+        return;
+      }
+
+      if (!paymentId) return;
+
+      try {
+        const response = await fetch(
+          "/payment/verify?paymentId=" + encodeURIComponent(paymentId) +
+          (orderId ? "&orderId=" + encodeURIComponent(orderId) : "")
+        );
+        const result = await response.json();
+
+        if (response.ok && result.paid) {
+          cart = [];
+          updateCart();
+          showConfirmation();
+        } else {
+          alert(result.message || "Payment was not completed. Please try again.");
+          document.getElementById("checkout").scrollIntoView({ behavior: "smooth" });
+        }
+      } catch (err) {
+        alert(err.message || "Could not verify payment.");
+      }
+
+      window.history.replaceState({}, "", window.location.pathname);
+    }
+
+    document.getElementById("paymentForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      if (cart.length === 0) {
+        alert("Your cart is empty. Please add items before checkout.");
+        return;
+      }
+
+      if (getSubtotal() <= 0) {
+        alert("Please add a priced item to your cart.");
+        return;
+      }
+
+      const grandTotal = getGrandTotal();
+
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = "Redirecting...";
+
+      try {
+        const response = await fetch("/pay", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: e.target.name.value.trim(),
+            email: e.target.email.value.trim(),
+            phone: e.target.phone.value.trim(),
+            address: e.target.address.value.trim(),
+            items: cart,
+            deliveryFee: DELIVERY_FEE,
+            total: grandTotal
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok || !data.paymentUrl) {
+          throw new Error(data.message || "Payment could not be started.");
+        }
+
+        window.location.href = data.paymentUrl;
+      } catch (err) {
+        alert(err.message || "Payment request failed. Please try again.");
+        btn.disabled = false;
+        btn.textContent = "Pay Securely";
+      }
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    updateCart();
+    handlePaymentReturn();
+  </script>
+
+</body>
+</html>
